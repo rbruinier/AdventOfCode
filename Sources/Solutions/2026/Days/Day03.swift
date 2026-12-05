@@ -2,20 +2,20 @@ import Foundation
 import Tools
 
 final class Day03Solver: DaySolver {
-    let dayNumber: Int = 3
+	let dayNumber: Int = 3
 
-    private var input: Input!
+	private var input: Input!
 
 	enum Tile: String {
 		case ground = "."
 		case tree = "#"
 	}
 	
-    struct Input {
+	struct Input {
 		let map: Grid2D<Tile>
-    }
+	}
 
-    func solvePart1(withInput input: Input) -> Int {
+	func solvePart1(withInput input: Input) -> Int {
 		let map = input.map
 		
 		var squares = 0
@@ -44,10 +44,10 @@ final class Day03Solver: DaySolver {
 			}
 		}
 		
-        return squares
-    }
+		return squares
+	}
 
-    func solvePart2(withInput input: Input) -> Int {
+	func solvePart2(withInput input: Input) -> Int {
 		let map = input.map
 		
 		var squares = 0
@@ -67,6 +67,10 @@ final class Day03Solver: DaySolver {
 					let p3 = p1.moved(to: .south, steps: squareSize)
 					let p4 = p2.moved(to: .south, steps: squareSize)
 					
+					guard p3.y < map.dimensions.height else {
+						continue
+					}
+					
 					for rotation in 0 ..< squareSize {
 						let rp2 = p2.moved(to: .south, steps: rotation).moved(to: .west, steps: rotation)
 						let rp3 = p3.moved(to: .north, steps: rotation).moved(to: .west, steps: rotation)
@@ -85,7 +89,7 @@ final class Day03Solver: DaySolver {
 		return squares
 	}
 
-    func parseInput(rawString: String) -> Input {
+	func parseInput(rawString: String) -> Input {
 		return .init(map: rawString.parseGrid2D())
-    }
+	}
 }
