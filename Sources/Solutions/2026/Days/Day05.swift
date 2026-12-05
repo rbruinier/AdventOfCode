@@ -40,19 +40,7 @@ final class Day05Solver: DaySolver {
 		case .divide(let b):
 			return number / b
 		case .replace(let digitA, let digitB):
-			let asString = String(number)
-		
-			var result = ""
-			
-			for digitCharacter in asString {
-				if String(digitCharacter) == String(digitA) {
-					result += String(digitB)
-				} else {
-					result += String(digitCharacter)
-				}
-			}
-			
-			return Int(result)!
+			return Int(String(number).replacingOccurrences(of: String(digitA), with: String(digitB)))!
 		case .toOct:
 			return Int(String(number, radix: 8))!
 		case .backspace:
