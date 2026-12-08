@@ -52,14 +52,12 @@ public enum ILPSolver {
 		}
 	}
 
-	/// Solves Ax = b for minimum sum of x, where x must be non-negative integers
-	/// Returns nil if no solution exists
-	public static func solve(matrix: [[Int]], targets: [Int]) -> [Int]? {
+	/// Reduces the augmented matrix [A | b] to reduced row echelon form.
+	/// Returns the reduced matrix, the pivot columns (pivot `i` lives in row `i`), or nil when the system is inconsistent.
+	private static func reducedRowEchelonForm(matrix: [[Int]], targets: [Int]) -> (aug: [[Rational]], pivotCols: [Int])? {
 		let numRows = matrix.count
 		let numCols = matrix[0].count
 
-		// Build augmented matrix [A | I | b] for row reduction
-		// We'll track which columns are pivot columns
 		var aug: [[Rational]] = matrix.enumerated().map { i, row in
 			row.map { Rational($0) } + [Rational(targets[i])]
 		}
@@ -74,31 +72,27 @@ public enum ILPSolver {
 			}
 
 			// Find pivot in this column
-			var maxRow = pivotRow
-			for row in (pivotRow + 1) ..< numRows {
-				if !aug[row][col].isZero, aug[maxRow][col].isZero {
-					maxRow = row
-				}
-			}
-
-			if aug[maxRow][col].isZero {
+			guard let foundRow = (pivotRow ..< numRows).first(where: { !aug[$0][col].isZero }) else {
 				continue // No pivot in this column, it's a free variable
 			}
 
 			// Swap rows
-			aug.swapAt(pivotRow, maxRow)
+			aug.swapAt(pivotRow, foundRow)
 
 			// Scale pivot row
 			let scale = aug[pivotRow][col]
-			for j in 0 ... numCols {
+			for j in 0 ... numCols where !aug[pivotRow][j].isZero {
 				aug[pivotRow][j] = aug[pivotRow][j] / scale
 			}
+
+			// Only the non-zero entries of the pivot row matter when eliminating
+			let pivotEntries = (0 ... numCols).filter { !aug[pivotRow][$0].isZero }
 
 			// Eliminate column in all other rows
 			for row in 0 ..< numRows {
 				if row != pivotRow, !aug[row][col].isZero {
 					let factor = aug[row][col]
-					for j in 0 ... numCols {
+					for j in pivotEntries {
 						aug[row][j] = aug[row][j] - factor * aug[pivotRow][j]
 					}
 				}
@@ -113,6 +107,42 @@ public enum ILPSolver {
 			if !aug[row][numCols].isZero {
 				return nil // No solution
 			}
+		}
+
+		return (aug, pivotCols)
+	}
+
+	/// Solves Ax = b over the rationals and returns, for each variable, its value when the system fixes it
+	/// to a single integer regardless of the other variables, or nil when it is free / depends on free variables
+	/// (or is a non-integer). Returns nil when the system is inconsistent.
+	public static func solveDeterminedVariables(matrix: [[Int]], targets: [Int]) -> [Int?]? {
+		let numCols = matrix[0].count
+
+		guard let (aug, pivotCols) = reducedRowEchelonForm(matrix: matrix, targets: targets) else {
+			return nil
+		}
+
+		var solution = [Int?](repeating: nil, count: numCols)
+
+		for (row, col) in pivotCols.enumerated() {
+			// The pivot is the only non-zero coefficient in its row: the variable doesn't depend on any free variable
+			let dependsOnFreeVariables = (0 ..< numCols).contains { $0 != col && !aug[row][$0].isZero }
+
+			if !dependsOnFreeVariables, aug[row][numCols].isInteger {
+				solution[col] = aug[row][numCols].intValue
+			}
+		}
+
+		return solution
+	}
+
+	/// Solves Ax = b for minimum sum of x, where x must be non-negative integers
+	/// Returns nil if no solution exists
+	public static func solve(matrix: [[Int]], targets: [Int]) -> [Int]? {
+		let numCols = matrix[0].count
+
+		guard let (aug, pivotCols) = reducedRowEchelonForm(matrix: matrix, targets: targets) else {
+			return nil
 		}
 
 		// Identify free variables (columns without pivots)
