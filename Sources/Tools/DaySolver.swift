@@ -166,7 +166,10 @@ public func solveYear(_ yearSolver: YearSolver, dayNumber: Int? = nil, bundle: B
 	for daySolver in yearSolver.solvers.filter({ dayNumber != nil ? $0.dayNumber == dayNumber! : true }) {
 		let dayStartTime = mach_absolute_time()
 
-		let result = await daySolver.solve(bundle)
+		// run on large-stack threads so deeply recursive solutions don't overflow the 512 KB default stack
+		let result = await withTaskExecutorPreference(LargeStackTaskExecutor.shared) {
+			await daySolver.solve(bundle)
+		}
 
 		timesPerDay[daySolver.dayNumber] = getSecondsFromMachTimer(duration: mach_absolute_time() - dayStartTime)
 
