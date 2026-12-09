@@ -58,6 +58,20 @@ public struct Grid2D<Tile: Hashable & Sendable>: Hashable, Sendable {
 			isSafe(position: $0)
 		}
 	}
+	
+	public func countOccurrences(of tile: Tile) -> Int {
+		var count = 0
+		
+		for y in 0 ..< dimensions.height {
+			for x in 0 ..< dimensions.width {
+				if tiles[y][x] == tile {
+					count += 1
+				}
+			}
+		}
+
+		return count
+	}
 }
 
 // MARK: - CustomStringConvertible

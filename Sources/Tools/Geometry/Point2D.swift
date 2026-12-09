@@ -47,6 +47,7 @@ public struct Point2D: Hashable, Equatable, Sendable {
 		y = Int(components[1])!
 	}
 
+	@inlinable
 	public func turned(degrees: Degrees) -> Point2D {
 		switch degrees {
 		case .zero,
@@ -66,6 +67,7 @@ public struct Point2D: Hashable, Equatable, Sendable {
 	//        }
 	//    }
 
+	@inlinable
 	public func moved(to direction: Direction, steps: Int = 1) -> Point2D {
 		switch direction {
 		case .north: self + .init(x: 0, y: -steps)
@@ -79,10 +81,12 @@ public struct Point2D: Hashable, Equatable, Sendable {
 		}
 	}
 
+	@inlinable
 	public mutating func move(to direction: Direction, steps: Int = 1) {
 		self = moved(to: direction, steps: steps)
 	}
 
+	@inlinable
 	public func neighbors(includingDiagonals: Bool = false) -> [Point2D] {
 		if includingDiagonals {
 			[
@@ -105,34 +109,41 @@ public struct Point2D: Hashable, Equatable, Sendable {
 		}
 	}
 
+	@inlinable
 	public func manhattanDistance(from rhs: Point2D) -> Int {
 		let difference = rhs - self
 
 		return abs(difference.x) + abs(difference.y)
 	}
 
+	@inlinable
 	public static func + (lhs: Point2D, rhs: Point2D) -> Point2D {
 		.init(x: lhs.x + rhs.x, y: lhs.y + rhs.y)
 	}
 
+	@inlinable
 	public static func - (lhs: Point2D, rhs: Point2D) -> Point2D {
 		.init(x: lhs.x - rhs.x, y: lhs.y - rhs.y)
 	}
 
+	@inlinable
 	public static func * (lhs: Point2D, rhs: Point2D) -> Point2D {
 		.init(x: lhs.x * rhs.x, y: lhs.y * rhs.y)
 	}
 
+	@inlinable
 	public static func += (lhs: inout Point2D, rhs: Point2D) {
 		lhs.x += rhs.x
 		lhs.y += rhs.y
 	}
 
+	@inlinable
 	public static func -= (lhs: inout Point2D, rhs: Point2D) {
 		lhs.x -= rhs.x
 		lhs.y -= rhs.y
 	}
 
+	@inlinable
 	public static func *= (lhs: inout Point2D, rhs: Point2D) {
 		lhs.x *= rhs.x
 		lhs.y *= rhs.y

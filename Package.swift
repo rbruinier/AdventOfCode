@@ -43,7 +43,7 @@ var package = Package(
 				.copy("Visualization/Resources"),
 			],
 			swiftSettings: [
-				.define("Ounchecked", .when(configuration: .release)),
+				.unsafeFlags(["-Ounchecked"], .when(configuration: .release)),
 				.define("SWIFT_DISABLE_SAFETY_CHECKS", .when(configuration: .release)),
 			]
 		),
@@ -79,7 +79,7 @@ var package = Package(
 				.copy("../../Assets/2015"),
 			],
 			swiftSettings: [
-				.define("Ounchecked", .when(configuration: .release)),
+				.unsafeFlags(["-Ounchecked"], .when(configuration: .release)),
 				.define("SWIFT_DISABLE_SAFETY_CHECKS", .when(configuration: .release)),
 			]
 		),
@@ -94,7 +94,7 @@ var package = Package(
 				.copy("../../Assets/2016"),
 			],
 			swiftSettings: [
-				.define("Ounchecked", .when(configuration: .release)),
+				.unsafeFlags(["-Ounchecked"], .when(configuration: .release)),
 				.define("SWIFT_DISABLE_SAFETY_CHECKS", .when(configuration: .release)),
 			]
 		),
@@ -109,7 +109,7 @@ var package = Package(
 				.copy("../../Assets/2017"),
 			],
 			swiftSettings: [
-				.define("Ounchecked", .when(configuration: .release)),
+				.unsafeFlags(["-Ounchecked"], .when(configuration: .release)),
 				.define("SWIFT_DISABLE_SAFETY_CHECKS", .when(configuration: .release)),
 			]
 		),
@@ -124,7 +124,7 @@ var package = Package(
 				.copy("../../Assets/2018"),
 			],
 			swiftSettings: [
-				.define("Ounchecked", .when(configuration: .release)),
+				.unsafeFlags(["-Ounchecked"], .when(configuration: .release)),
 				.define("SWIFT_DISABLE_SAFETY_CHECKS", .when(configuration: .release)),
 			]
 		),
@@ -140,7 +140,7 @@ var package = Package(
 				.copy("../../Assets/2019"),
 			],
 			swiftSettings: [
-				.define("Ounchecked", .when(configuration: .release)),
+				.unsafeFlags(["-Ounchecked"], .when(configuration: .release)),
 				.define("SWIFT_DISABLE_SAFETY_CHECKS", .when(configuration: .release)),
 			]
 		),
@@ -154,7 +154,7 @@ var package = Package(
 				.copy("../../Assets/2020"),
 			],
 			swiftSettings: [
-				.define("Ounchecked", .when(configuration: .release)),
+				.unsafeFlags(["-Ounchecked"], .when(configuration: .release)),
 				.define("SWIFT_DISABLE_SAFETY_CHECKS", .when(configuration: .release)),
 			]
 		),
@@ -169,7 +169,7 @@ var package = Package(
 				.copy("../../Assets/2021"),
 			],
 			swiftSettings: [
-				.define("Ounchecked", .when(configuration: .release)),
+				.unsafeFlags(["-Ounchecked"], .when(configuration: .release)),
 				.define("SWIFT_DISABLE_SAFETY_CHECKS", .when(configuration: .release)),
 			]
 		),
@@ -183,7 +183,7 @@ var package = Package(
 				.copy("../../Assets/2022"),
 			],
 			swiftSettings: [
-				.define("Ounchecked", .when(configuration: .release)),
+				.unsafeFlags(["-Ounchecked"], .when(configuration: .release)),
 				.define("SWIFT_DISABLE_SAFETY_CHECKS", .when(configuration: .release)),
 			]
 		),
@@ -197,7 +197,7 @@ var package = Package(
 				.copy("../../Assets/2023"),
 			],
 			swiftSettings: [
-				.define("Ounchecked", .when(configuration: .release)),
+				.unsafeFlags(["-Ounchecked"], .when(configuration: .release)),
 				.define("SWIFT_DISABLE_SAFETY_CHECKS", .when(configuration: .release)),
 			]
 		),
@@ -211,7 +211,7 @@ var package = Package(
 				.copy("../../Assets/2024"),
 			],
 			swiftSettings: [
-				.define("Ounchecked", .when(configuration: .release)),
+				.unsafeFlags(["-Ounchecked"], .when(configuration: .release)),
 				.define("SWIFT_DISABLE_SAFETY_CHECKS", .when(configuration: .release)),
 			]
 		),
@@ -225,7 +225,7 @@ var package = Package(
 				.copy("../../Assets/2025"),
 			],
 			swiftSettings: [
-				.define("Ounchecked", .when(configuration: .release)),
+				.unsafeFlags(["-Ounchecked"], .when(configuration: .release)),
 				.define("SWIFT_DISABLE_SAFETY_CHECKS", .when(configuration: .release)),
 			]
 		),
@@ -239,7 +239,7 @@ var package = Package(
 				.copy("../../Assets/2026"),
 			],
 			swiftSettings: [
-				.define("Ounchecked", .when(configuration: .release)),
+				.unsafeFlags(["-Ounchecked"], .when(configuration: .release)),
 				.define("SWIFT_DISABLE_SAFETY_CHECKS", .when(configuration: .release)),
 			]
 		),
